@@ -5,7 +5,7 @@
 [![Audit](https://img.shields.io/badge/verify__em.py-ALL%20PASS%20(6%2F6%20Tamper%20Blocked)-brightgreen)]()
 
 > **Domain Anchor**: **面向可重构反射阵列（RIS / Reflectarray）的电磁与信号处理确定性认证及协同设计（非物理传感器硬件项目）。**  
-> **Branch Isolation Notice**: Project 63 lives strictly on branch **`em-reflectarray-v1.0-tsp`** (frozen tag **`v1.0-tsp-freeze`**). The repository default branch `main` hosts an unrelated frozen project and must not be confused with this study. Always reference a fixed commit URL (`https://github.com/phr-devil/63/tree/<SHA>`) or `em-reflectarray-v1.0-tsp`.
+> **Primary Branch & Release**: `main` (aligned with branch **`em-reflectarray-v1.0-tsp`** and frozen tag **`v1.0-tsp-freeze`**). The repository root `https://github.com/phr-devil/63` points directly to this project.
 
 ## Scientific Handoff Entrypoints (G13 v2)
 

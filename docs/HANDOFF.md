@@ -9,10 +9,9 @@
 
 ## 1. Current Valid State (Frozen Snapshot)
 
-- **Repository & Branch Isolation**:
+- **Repository & Branch Alignment**:
   - Remote: `https://github.com/phr-devil/63`
-  - **Active Project 63 Branch**: `em-reflectarray-v1.0-tsp` (frozen tag `v1.0-tsp-freeze`).
-  - **CRITICAL ISOLATION RULE**: `origin/main` in `phr-devil/63` hosts an unrelated frozen tactile project (`CT-Shield v1.0`). Do **not** merge into or overwrite `origin/main`. Always reference Project 63 by its fixed commit URL (`https://github.com/phr-devil/63/tree/<SHA>`) or branch `em-reflectarray-v1.0-tsp`.
+  - **Primary Branch**: `main` (aligned with `em-reflectarray-v1.0-tsp` and frozen tag `v1.0-tsp-freeze`). The repository root URL directly serves Project 63.
 - **Completed & Frozen**:
   - Full algorithmic stack (`src/*.py`, 12 files): 1D/2D reflectarray physics, rotated 1D hull (`S2A`), 2nd-order Peano continuous solid-angle deduction (`S2B`), inflection-split lossy annular hull (`S4A`), correlation-preserving Joint SLL (`Patch-P0`), subarray weak dual decomposition (`EM-U7`), online sparse probe compensation + certified degraded power backoff (`EM-U8` + `TSP-Polish`), EM-CGR mixed-precision co-design with global `OptGap`, and pure-stdlib exact rational verifier (`verify_em.py`).
   - Verification & publication artifacts: 4/4 unit/tamper tests passing (including 6/6 tamper rejection), `certificates_stage9_lite.json` passing `verify_em.py` (`ALL PASS`), 5 publication CSVs in `outputs_final_paper/paper_plot_data/` with SHA-256 manifest.
@@ -45,7 +44,6 @@
 ## 3. Known Gaps & Vulnerabilities (See `manifest.json -> known_gaps`)
 
 - `GAP-01` (**High / Scope**): No full-wave EM (HFSS/CST) simulation or anechoic chamber hardware test; mutual coupling is verified only against passive operator norm bounds and synthetic passive matrices $\mathbf{M}_{64}, \mathbf{M}_{1024}$.
-- `GAP-02` (**Medium / Access**): Default branch `origin/main` on `phr-devil/63` points to a different frozen project; recipients MUST use the fixed commit URL or `em-reflectarray-v1.0-tsp` branch.
 - `GAP-03` (**Medium / Theory**): No standalone `.tex` proof appendix or mechanized Coq/Lean proof is bundled in this repository; proofs are summarized in `docs/THEORY.md` and instance-verified by `src/verify_em.py`.
 - `GAP-04` (**Low / Artifacts**): Full Stage 8 (~58 MB) and Patch-P0 (~18 MB) certificate JSONs are omitted from GitHub due to size; reproducible locally via `benchmarks/`.
 - `GAP-05` (**Low / Portability**): Only verified on Windows (`Python 3.12.10`, `numpy 2.5.4`, `scipy 1.18.1`); Linux/macOS reproduction not yet run.
