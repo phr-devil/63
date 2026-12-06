@@ -1,0 +1,844 @@
+{
+  "schema_version": "g13-handoff/2",
+  "project_id": "63",
+  "project_slug": "em_reflectarray_cert",
+  "manuscript_id": "NOT_ASSIGNED",
+  "domain_anchor": "面向可重构反射阵列（RIS / Reflectarray）的电磁与信号处理确定性认证及协同设计（非物理传感器硬件项目）",
+  "repository": {
+    "url": "https://github.com/phr-devil/63",
+    "target_branch": "em-reflectarray-v1.0-tsp",
+    "tag": "v1.0-tsp-freeze",
+    "default_branch_note": "origin/main hosts an unrelated frozen tactile project (CT-Shield v1.0); always use a fixed commit URL or branch em-reflectarray-v1.0-tsp."
+  },
+  "source_commit": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+  "delivery_id": "p63-em-reflectarray-g13v2-20261206",
+  "scope": {
+    "mode": "GITHUB_HANDOFF",
+    "objective": "Self-contained scientific handoff of Project 63 (deterministic complex-domain RIS/reflectarray certification, EM-CGR mixed-precision co-design, EM-U7 1,024-element subarray weak dual decomposition, EM-U8 online sparse probe compensation + certified degraded mode, and pure-stdlib rational verification).",
+    "included_claims": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "included_theorems": [
+      "L-Kgon",
+      "L-S2A",
+      "L-S2B",
+      "T1",
+      "T2",
+      "T3A",
+      "T3B",
+      "EM-CGR"
+    ],
+    "excluded_items": [
+      "Full-wave EM simulation (HFSS/CST) and anechoic chamber hardware measurements",
+      "Exploratory DOA No-Go theorem (excluded from main theorem set; only aperture CRLB proxy retained in Fig. 1)",
+      "Large Stage 8 (~58 MB) and Patch-P0 (~18 MB) raw certificate JSON dumps (reproducible locally via benchmarks/)",
+      "IEEE TSP LaTeX manuscript .tex/.pdf (not yet drafted)"
+    ]
+  },
+  "documents": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "theory": "docs/THEORY.md",
+    "algorithm": "docs/ALGORITHM.md",
+    "results": [
+      "docs/RESULTS.md",
+      "docs/FIGURES_DATA_GUIDE.md"
+    ],
+    "reproduction": "docs/REPRODUCE.md",
+    "handoff": [
+      "docs/HANDOFF.md",
+      "docs/AI_WRITING_HANDOFF.md",
+      "docs/REVIEWER_DEFENSE_QA.md"
+    ]
+  },
+  "evidence_indexes": {
+    "claims": "docs/evidence/claim_evidence_index.json",
+    "theorem_code_map": "docs/evidence/theorem_code_map.json",
+    "run_ledger": "docs/evidence/run_ledger.json",
+    "legacy_sha256_manifest": "outputs_final_paper/paper_plot_data/FINAL_PROJECT_MANIFEST.json"
+  },
+  "required_artifacts": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 8596,
+      "sha256": "0d24a2b48b4db76fef34da68ada4bd6045b4990e1fc1ca0ac4eb00ccafcc514b",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "agents",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 5455,
+      "sha256": "d03bb5273923c6e0348cec5a2ea452573416afcd3baeea66414788377a8dbeaa",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "role": "dependency_spec",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 28,
+      "sha256": "bf603f217b47222580c4737927ed8d6dc048d4f1078cb9a8eb5a494f51aa24c2",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/THEORY.md",
+      "role": "theory",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 20081,
+      "sha256": "d645e1faefad53c6fbbe1585864d3bffbf9ac09d0613075e37d579d6478fe72c",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/ALGORITHM.md",
+      "role": "algorithm",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 10892,
+      "sha256": "9e62997df5e64b3abcf8a398e26ce128baba07e442cc23edae985f0f1dd772be",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/RESULTS.md",
+      "role": "results",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 8733,
+      "sha256": "a4c46b4fa04a757de4a2c399663a2c612cd34075d786d2117c334840d86beba3",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "path": "docs/REPRODUCE.md",
+      "role": "reproduction",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 5011,
+      "sha256": "edd5f9a569ec8b8277bc36c85b3e46d920eaa2c6adc820238d26ce48047f99b0",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "role": "handoff",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 6411,
+      "sha256": "29a3ddbb78a075e61dc37c97a614b1d25769ecf928ce121f0c253bdb0aa4d879",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "path": "docs/AI_WRITING_HANDOFF.md",
+      "role": "handoff_writing",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 7268,
+      "sha256": "ce962b2554cbd368c5e208c103d6c23cd8bfda985626270420e4f1dc918a5dac",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/FIGURES_DATA_GUIDE.md",
+      "role": "results_figures",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 3822,
+      "sha256": "00e715a9520bccbca6a5e1cde6a2c49a8c1a590111fe96ea2344d4dfc2c7a82d",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C8"
+      ]
+    },
+    {
+      "path": "docs/REVIEWER_DEFENSE_QA.md",
+      "role": "handoff_qa",
+      "required": false,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 3787,
+      "sha256": "a2094403b2167d06bb5328b7d6b960555dcae16ef2e5cf10fe13bb57a682b8c6",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C2",
+        "C3",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/evidence/claim_evidence_index.json",
+      "role": "evidence_index",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 10076,
+      "sha256": "220a738ac7a554d0a3effaeeac5679ff65467ddd90b6242a48c4e89236469265",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "path": "docs/evidence/theorem_code_map.json",
+      "role": "evidence_index",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 6027,
+      "sha256": "57a65adcb469f017f1a3e68d5ca4d6274537f42612bedc5d953d269a87a4c880",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "docs/evidence/run_ledger.json",
+      "role": "evidence_index",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 5511,
+      "sha256": "77c57550946afc4b071b2463a6d663df9e0b70bcd70e087a98f81493589dd2ad",
+      "source_version": "g13-handoff-overlay",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "src/__init__.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 48,
+      "sha256": "94459767ed0766a3ca24161cf6e3fc4c4b318f8971b9fd01043cb009d97506a4",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": []
+    },
+    {
+      "path": "src/em_model.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 13974,
+      "sha256": "19e72042edb787bd74d0af80aed046ecfac7e479b2b17be00d3d5e26b0ec6da4",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C7"
+      ]
+    },
+    {
+      "path": "src/rotated_hull.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 6963,
+      "sha256": "79ef8f2ce559f70c71a47b3f790f2919315cb2178bc3b3356d2051283a4013cd",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C7"
+      ]
+    },
+    {
+      "path": "src/tier0_pruning.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 9280,
+      "sha256": "b81dc81328fff0d54add8ea682325e39e149186ed38f37ebd9abffeb1a6fc5db",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C8"
+      ]
+    },
+    {
+      "path": "src/em_certifier.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 34304,
+      "sha256": "2182e2f7afea4057a412e03df27f6dd55a905627e4e9c018c36662117d96c4e7",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "path": "src/em_ddct.py",
+      "role": "source_code",
+      "required": false,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 10779,
+      "sha256": "f59d0f5eb08e378aeb6ab3764e775578c4d4ba8743de5f9e360328613f0c1848",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "path": "src/em_codesign.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 22286,
+      "sha256": "a2476e4ae880dbd3173650606d06bd85d3b436e5e246522ca748115ad14ebd87",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "path": "src/lossy_ellipsoid_hull.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 20395,
+      "sha256": "ba5b8cfd830e6a02d9bf2c0addf708d304f5dc159dff08aef56f5b58e01ba237",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "path": "src/subarray_dual_decomp.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 18263,
+      "sha256": "618d62bbae491d9acb7aa85a046043e7c26bcb0d0de22b212b8ed86bc3f4b340",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "path": "src/joint_sll_certifier.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 18448,
+      "sha256": "079289b2db98d225a01024b623ec92de6fb1fce7a577808369252ec0dcc211ad",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C2",
+        "C3",
+        "C7"
+      ]
+    },
+    {
+      "path": "src/online_probe_compensator.py",
+      "role": "source_code",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 13945,
+      "sha256": "5d870f8c6e3621654c7479ac2bb23f1928d23e1ba699bb8fdfb62df095668cdd",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "path": "src/verify_em.py",
+      "role": "verifier",
+      "required": true,
+      "purpose": "both",
+      "availability": "IN_REPO",
+      "size_bytes": 93833,
+      "sha256": "d07f3fc4add85bd5277da9495227f47ee26771b287e0b3ace7030c4229dd19ac",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "path": "tests/test_tamper_resistance.py",
+      "role": "test",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 5332,
+      "sha256": "13cebcc68bbb48d45f2c25f1a55e1ac54d74c1f20c221b5d875527b4821c3dc1",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "path": "tests/test_em_theory_benchmarks.py",
+      "role": "test",
+      "required": true,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 9367,
+      "sha256": "7bf5ffecb0d0aac9f666081e74685ef735aa70905e017f6ad82415c0a16f1e26",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "path": "benchmarks/run_stage8_2d_benchmarks.py",
+      "role": "benchmark_script",
+      "required": false,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 14506,
+      "sha256": "b33a0610da52bc26e896c890776bb22beaf180f2fdb6d40bd1b244d2f366890f",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "path": "benchmarks/run_patch_p0_benchmarks.py",
+      "role": "benchmark_script",
+      "required": false,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 16433,
+      "sha256": "88794fc515627bd5d80e9fa0b5a0aff9bc6b3474fbdd90c39acb3a6d088ed940",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "path": "benchmarks/run_stage9_final_paper.py",
+      "role": "benchmark_script",
+      "required": false,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 25227,
+      "sha256": "83278c6e972b28f05b2114ec7416a41245f981ffaa66c2478140f4c616415eb4",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C5",
+        "C8"
+      ]
+    },
+    {
+      "path": "benchmarks/run_tsp_polish.py",
+      "role": "benchmark_script",
+      "required": false,
+      "purpose": "reproduction",
+      "availability": "IN_REPO",
+      "size_bytes": 13254,
+      "sha256": "7864d1976be6a4224a986dba02583f87fced71de8e6029e0692860bd8b6d9d04",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C3",
+        "C4",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/FINAL_PAPER_REPORT.md",
+      "role": "result_report",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 4717,
+      "sha256": "31ac51aca8293ae1527de7a35d584d0c1a004fb4710311ce3a97a4285124e986",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/TSP_POLISH_REPORT.md",
+      "role": "result_report",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 6077,
+      "sha256": "639c661c27765c9c10d79d89570dd9606d600a59439bfb9b8962c0766af90703",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C3",
+        "C4",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/certificates_stage9_lite.json",
+      "role": "certificate_bundle",
+      "required": true,
+      "purpose": "both",
+      "availability": "IN_REPO",
+      "size_bytes": 859598,
+      "sha256": "d87ebab5c864e28df5eaf7e01c9006f68ed0cc272fb7da7dfff1d8503e14403e",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/verify_final_audit.log",
+      "role": "audit_log",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 1732,
+      "sha256": "091afbadcec155b6348f08e880222c2e1c573f893fd51d904277fb941d14a92f",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/tamper_audit.log",
+      "role": "audit_log",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 1140,
+      "sha256": "99885d7e1e871a86859b45c2ea0fbb74027c5a8115f55e4aecbbed5221735876",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/paper_plot_data/FINAL_PROJECT_MANIFEST.json",
+      "role": "legacy_manifest",
+      "required": false,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 4339,
+      "sha256": "5f53b37fe2fc3979b69617fe4f2421a34e136016207234907aea3b12a17fe16c",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C8"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/paper_plot_data/fig1_doa_gain_pareto.csv",
+      "role": "plot_data",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 397,
+      "sha256": "6517117d4264b08b4edae45edbc3076506bfa665b16b9cd1c0142f725157f76a",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C8"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/paper_plot_data/fig2_phase_transition_sweep.csv",
+      "role": "plot_data",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 1687,
+      "sha256": "2dfa9947d4c194d600c631ab77bd3b2272f4fb8a5e3006c05123d731dcce6e1f",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C8"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/paper_plot_data/fig3_adversarial_baselines.csv",
+      "role": "plot_data",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 6891,
+      "sha256": "bc28b14f8d1f6c55a072b10223177dccad85eb0bf5b4cc407efd8d6d52917611",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/paper_plot_data/fig4_tightness_and_scaling.csv",
+      "role": "plot_data",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 428,
+      "sha256": "049288014895144b1bc43f5c69fe6d0696b203e329df7c75181ce530b8d9f67c",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "path": "outputs_final_paper/paper_plot_data/fig5_online_probe_trajectory.csv",
+      "role": "plot_data",
+      "required": true,
+      "purpose": "comprehension",
+      "availability": "IN_REPO",
+      "size_bytes": 20834,
+      "sha256": "3b8fd137c8e75cce17b0ab81ca52e319895fbf211005a7a9db1a75e18ccc457e",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "linked_claim_ids": [
+        "C5",
+        "C6"
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "Python",
+      "version": "3.12.10 (compatible >=3.10)",
+      "license": "PSF-2.0",
+      "necessity": "required_for_reproduction",
+      "recipient_accessible": true,
+      "source": "https://www.python.org/",
+      "notes": "src/verify_em.py runs on Python standard library alone with zero third-party packages."
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4 (requirements.txt: >=1.26.0)",
+      "license": "BSD-3-Clause",
+      "necessity": "required_for_benchmarks_and_tests",
+      "recipient_accessible": true,
+      "source": "https://pypi.org/project/numpy/",
+      "notes": "Not required for standalone verify_em.py audit."
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1 (requirements.txt: >=1.12.0; bundles HiGHS)",
+      "license": "BSD-3-Clause (HiGHS: MIT)",
+      "necessity": "required_for_benchmarks_and_tests",
+      "recipient_accessible": true,
+      "source": "https://pypi.org/project/scipy/",
+      "notes": "Provides HiGHS LP/MILP and differential_evolution; not required for standalone verify_em.py audit."
+    }
+  ],
+  "known_gaps": [
+    {
+      "gap_id": "GAP-01",
+      "severity": "high",
+      "description": "No full-wave electromagnetic simulation (HFSS/CST) or anechoic chamber hardware measurements; mutual coupling is modeled via a passive spectral-norm operator bound ||M||_2 <= 1 and synthetic passive matrices M_64, M_1024.",
+      "affected_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "T1",
+        "T2"
+      ],
+      "resolution_condition": "Export passive S-parameter coupling matrix from full-wave EM solver or measure physical prototype and cross-check against certify_joint_sll_2d."
+    },
+    {
+      "gap_id": "GAP-02",
+      "severity": "medium",
+      "description": "GitHub default branch origin/main hosts an unrelated frozen tactile project (CT-Shield v1.0); root repo URL without branch/SHA resolves to main.",
+      "affected_ids": [
+        "repository_navigation"
+      ],
+      "resolution_condition": "Always distribute the fixed commit URL https://github.com/phr-devil/63/tree/<SHA> or branch URL https://github.com/phr-devil/63/tree/em-reflectarray-v1.0-tsp."
+    },
+    {
+      "gap_id": "GAP-03",
+      "severity": "medium",
+      "description": "No standalone LaTeX (.tex) proof appendix or mechanized proof (Coq/Lean) is bundled; algebraic derivations are summarized in docs/THEORY.md and instance-checked in src/verify_em.py.",
+      "affected_ids": [
+        "T1",
+        "T2",
+        "T3A",
+        "T3B",
+        "L-S2B"
+      ],
+      "resolution_condition": "Draft complete LaTeX proofs in the IEEE TSP manuscript (or formalize in Lean/Coq)."
+    },
+    {
+      "gap_id": "GAP-04",
+      "severity": "low",
+      "description": "Large historical certificate JSON dumps (Stage 8 ~58 MB, Patch-P0 ~18 MB) are excluded from GitHub to keep repository lightweight; only certificates_stage9_lite.json (859.6 KB) is bundled.",
+      "affected_ids": [
+        "RunP1_1024_Gap_Tightening",
+        "PatchP0_Tightness_8elem",
+        "Stage8_2D_Decomp"
+      ],
+      "resolution_condition": "Regenerate locally via benchmarks/run_stage8_2d_benchmarks.py and benchmarks/run_patch_p0_benchmarks.py."
+    },
+    {
+      "gap_id": "GAP-05",
+      "severity": "low",
+      "description": "All executions so far were performed on Windows (Python 3.12.10, numpy 2.5.4, scipy 1.18.1); Linux/macOS reproduction has not yet been run.",
+      "affected_ids": [
+        "REPRODUCE"
+      ],
+      "resolution_condition": "Run python -m unittest discover -s tests -v and verify_em.py on Linux/macOS."
+    }
+  ],
+  "validation": {
+    "local": {
+      "status": "NOT_RUN",
+      "evidence": "Recorded in post-generation local verification before commit; do not self-reference post-commit results inside manifest.json."
+    },
+    "remote": {
+      "status": "NOT_RUN",
+      "evidence": "Must be verified against the pushed fixed commit SHA after git push and reported externally to avoid SHA self-reference."
+    },
+    "cold_read": {
+      "status": "NOT_RUN",
+      "evidence": "Must be executed in an independent zero-context session using only the pushed fixed commit URL."
+    },
+    "comprehension_delivery_ready": true,
+    "reproduction_dependencies_status": "LIGHTWEIGHT_CPU_PIP_INSTALLABLE_STDLIB_VERIFIER"
+  }
+}

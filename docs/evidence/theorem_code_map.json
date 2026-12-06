@@ -1,0 +1,130 @@
+{
+  "schema": "g13-theorem-code-map/1",
+  "project_id": "63",
+  "source_commit": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+  "mappings": [
+    {
+      "id": "L-Kgon",
+      "title": "Inscribed-Circle Polygon Contraction cos(pi/K)",
+      "theory_doc": "docs/THEORY.md#lemma-l-kgon-inscribed-circle-polygon-contraction-patch-p0",
+      "implementation": [
+        "src/em_model.py:inscribed_polygon_factor@L266",
+        "src/em_model.py:effective_tau_polygon@L276"
+      ],
+      "verifier": [
+        "src/verify_em.py:_polygon_rational_constants@L755",
+        "src/verify_em.py:verify_joint_sll_certificate@L1679"
+      ],
+      "tests": ["tests/test_tamper_resistance.py:run_six_tamper_attacks@L26 (Tamper Test 5)"],
+      "proof_status": "ALGEBRAICALLY_COMPLETE"
+    },
+    {
+      "id": "L-S2A",
+      "title": "Rotated 1D Exact Cosine Convex Hull (EM-T S2A)",
+      "theory_doc": "docs/THEORY.md#lemma-l-s2a-rotated-1d-exact-cosine-convex-hull-em-t-s2a",
+      "implementation": [
+        "src/rotated_hull.py:build_cos_exact_hull_1d@L89",
+        "src/em_certifier.py:solve_box_direction_rotated_hull_lp@L452"
+      ],
+      "verifier": [
+        "src/verify_em.py:_build_rational_rotated_hull_and_bound@L559"
+      ],
+      "tests": ["tests/test_em_theory_benchmarks.py:TestEMTheoryBenchmarks@L143"],
+      "proof_status": "ALGEBRAICALLY_COMPLETE"
+    },
+    {
+      "id": "L-S2B",
+      "title": "2nd-Order Peano Continuous Solid-Angle Deduction (EM-T S2B)",
+      "theory_doc": "docs/THEORY.md#lemma-l-s2b-2nd-order-peano-continuous-solid-angle-deduction-em-t-s2b",
+      "implementation": [
+        "src/em_model.py:compute_tau_cont_margin@L232",
+        "src/lossy_ellipsoid_hull.py:compute_2d_peano_cont_margin@L189"
+      ],
+      "verifier": [
+        "src/verify_em.py:compute_tau_cont_margin_exact@L775",
+        "src/verify_em.py:verify_joint_sll_certificate@L1679"
+      ],
+      "tests": ["tests/test_tamper_resistance.py:run_six_tamper_attacks@L26 (Tamper Test 3)"],
+      "proof_status": "DERIVED_BOUND"
+    },
+    {
+      "id": "T1",
+      "title": "Theorem 1: Inflection-Split Lossy Annular Hull & Correlation-Preserving Joint SLL Certification (EM-T S4A + Patch-P0)",
+      "theory_doc": "docs/THEORY.md#theorem-1-inflection-split-lossy-annular-hull--correlation-preserving-joint-sll-certification-em-t-s4a--patch-p0",
+      "implementation": [
+        "src/lossy_ellipsoid_hull.py:compute_ellipsoid_phase_half_widths@L210",
+        "src/lossy_ellipsoid_hull.py:build_lossy_annular_hull_1d@L285",
+        "src/joint_sll_certifier.py:_combine_joint_phasors@L67",
+        "src/joint_sll_certifier.py:certify_joint_sll_2d@L167"
+      ],
+      "verifier": [
+        "src/verify_em.py:_verify_inflection_split_lossy_line@L1556",
+        "src/verify_em.py:verify_joint_sll_certificate@L1679"
+      ],
+      "tests": ["tests/test_tamper_resistance.py:run_six_tamper_attacks@L26 (Tamper Tests 2, 4, 6)"],
+      "proof_status": "DERIVED_AND_INSTANCE_VERIFIED"
+    },
+    {
+      "id": "T2",
+      "title": "Theorem 2: EM-U7 Subarray Weak Lagrangian Dual Decomposition (EM-T S4B)",
+      "theory_doc": "docs/THEORY.md#theorem-2-em-u7-subarray-weak-lagrangian-dual-decomposition-em-t-s4b",
+      "implementation": [
+        "src/subarray_dual_decomp.py:partition_2d_subarrays@L74",
+        "src/subarray_dual_decomp.py:certify_2d_planar_decomposed@L227",
+        "src/joint_sll_certifier.py:_build_joint_subarray_lp@L89"
+      ],
+      "verifier": [
+        "src/verify_em.py:verify_decomposed_dual_certificate@L1313",
+        "src/verify_em.py:verify_joint_sll_certificate@L1679"
+      ],
+      "tests": ["tests/test_tamper_resistance.py:run_six_tamper_attacks@L26 (Tamper Test 1)"],
+      "proof_status": "ALGEBRAICALLY_COMPLETE"
+    },
+    {
+      "id": "T3A",
+      "title": "Theorem 3A: EM-U8 Deterministic Online Sparse Probe Contraction (EM-T S5A)",
+      "theory_doc": "docs/THEORY.md#theorem-3a-em-u8-deterministic-online-sparse-probe-contraction-em-t-s5a",
+      "implementation": [
+        "src/online_probe_compensator.py:select_perimeter_probes_32x32@L50",
+        "src/online_probe_compensator.py:build_probe_observation_matrices@L71",
+        "src/online_probe_compensator.py:compute_posterior_deformation_box@L90",
+        "src/online_probe_compensator.py:compute_compensated_phases@L124"
+      ],
+      "verifier": [
+        "src/verify_em.py:verify_online_probe_posterior@L1938"
+      ],
+      "tests": ["outputs_final_paper/verify_final_audit.log (Stage 9 EM-U8 posterior check, max err 7.63e-17)"],
+      "proof_status": "ALGEBRAICALLY_COMPLETE"
+    },
+    {
+      "id": "T3B",
+      "title": "Theorem 3B: Certified Degraded Operation Mode under SAFE_ABSTENTION (TSP-Polish)",
+      "theory_doc": "docs/THEORY.md#theorem-3b-certified-degraded-operation-mode-under-safe_abstention-tsp-polish",
+      "implementation": [
+        "src/online_probe_compensator.py:compute_certified_power_backoff@L143",
+        "src/online_probe_compensator.py:simulate_orbital_thermal_shock_200steps@L187"
+      ],
+      "verifier": [
+        "benchmarks/run_tsp_polish.py:main@L66 (RunP3)"
+      ],
+      "tests": ["outputs_final_paper/paper_plot_data/fig5_online_probe_trajectory.csv (steps 151-200)"],
+      "proof_status": "ALGEBRAICALLY_COMPLETE"
+    },
+    {
+      "id": "EM-CGR",
+      "title": "EM-CGR Mixed-Precision Heterogeneous CEGIS Co-Design with Global OptGap",
+      "theory_doc": "docs/ALGORITHM.md#pipeline-b-em-cgr-mixed-precision-heterogeneous-co-design-srcem_codesignpy",
+      "implementation": [
+        "src/tier0_pruning.py:solve_tier0_mainlobe_dp@L70",
+        "src/em_codesign.py:solve_master_codesign_milp@L105",
+        "src/em_codesign.py:compute_master_global_lower_bound@L335",
+        "src/em_codesign.py:run_cegis_codesign@L372"
+      ],
+      "verifier": [
+        "src/verify_em.py:verify_separated_certificate@L811"
+      ],
+      "tests": ["tests/test_em_theory_benchmarks.py:TestEMTheoryBenchmarks@L143"],
+      "proof_status": "EMPIRICAL_BOUND_PER_INSTANCE"
+    }
+  ]
+}

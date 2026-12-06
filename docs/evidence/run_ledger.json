@@ -1,0 +1,97 @@
+{
+  "schema": "g13-run-ledger/1",
+  "project_id": "63",
+  "source_commit": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+  "runs": [
+    {
+      "run_id": "UnitTests_All",
+      "script": "python -m unittest discover -s tests -v",
+      "scope": "6/6 tamper-resistance audit + EM-T Stage 1 perfect-null rational counterexample + Tier-0 DP + rotated hull",
+      "seed": "deterministic",
+      "outputs": ["tests/test_tamper_resistance.py", "tests/test_em_theory_benchmarks.py"],
+      "key_metrics": {"tests_run": 4, "tests_passed": 4, "tamper_rejected": "6/6"},
+      "execution_status": "VERIFIED_IN_RELEASE_REPO"
+    },
+    {
+      "run_id": "RationalAudit_Stage9Lite",
+      "script": "python src/verify_em.py outputs_final_paper/certificates_stage9_lite.json outputs_final_paper/verify_final_audit.log",
+      "scope": "Pure-stdlib exact rational verification of bundled Stage 9 certificates (609 items, 129 zero-sum dual sets)",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/verify_final_audit.log"],
+      "key_metrics": {"verdict": "ALL PASS", "runtime_sec": 3.842, "max_online_posterior_err": 7.63e-17},
+      "execution_status": "VERIFIED_IN_RELEASE_REPO"
+    },
+    {
+      "run_id": "RunP1_1024_Gap_Tightening",
+      "script": "benchmarks/run_tsp_polish.py",
+      "scope": "1,024-element 2D RIS adversarial loss baseline + adaptive grid du=0.002 + 16x64 vs 4x256 subarray ablation",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/TSP_POLISH_REPORT.md", "outputs_final_paper/paper_plot_data/fig4_tightness_and_scaling.csv"],
+      "key_metrics": {"cert_sll_db_4x256": -20.748, "adv_phys_sll_db": -21.158, "gap_db_4x256": 0.410, "time_sec_4x256": 0.852},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    },
+    {
+      "run_id": "RunP2_EMCGR_OptGap",
+      "script": "benchmarks/run_tsp_polish.py",
+      "scope": "16-element / 32-bit EM-CGR bidirectional Master MILP lower bound + certified feasible upper bound",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/TSP_POLISH_REPORT.md"],
+      "key_metrics": {"L_design": 0.10812, "U_design": 0.11886, "opt_gap_pct": 9.03, "verdict": "SAFE", "cegis_iters": 2, "time_sec": 12.112},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    },
+    {
+      "run_id": "RunP3_Certified_Degraded_Mode",
+      "script": "benchmarks/run_tsp_polish.py",
+      "scope": "200-step orbital thermal shock with probe occlusion (steps 151-200) and certified transmit power backoff",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/TSP_POLISH_REPORT.md", "outputs_final_paper/paper_plot_data/fig5_online_probe_trajectory.csv"],
+      "key_metrics": {"alpha_pwr": 0.6640, "backoff_db": -1.78, "degraded_abs_sll_db": -39.06, "abstention_latency_ms": 0.013},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    },
+    {
+      "run_id": "RunP4_Tamper_Resistance_Audit",
+      "script": "benchmarks/run_tsp_polish.py",
+      "scope": "6 malicious certificate tampering attacks against verify_em.py",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/tamper_audit.log", "outputs_final_paper/TSP_POLISH_REPORT.md"],
+      "key_metrics": {"attacks_blocked": "6/6", "verdict": "ALL REJECTED (PASS)"},
+      "execution_status": "VERIFIED_IN_RELEASE_REPO"
+    },
+    {
+      "run_id": "Run09a_Online_Probe_Compensation",
+      "script": "benchmarks/run_stage9_final_paper.py",
+      "scope": "EM-U8 K=8 perimeter probe posterior contraction on 32x32=1,024-element RIS",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/FINAL_PAPER_REPORT.md", "outputs_final_paper/certificates_stage9_lite.json"],
+      "key_metrics": {"post_half_width_rad": 0.02333, "shrinkage_pct": 84.4, "normal_latency_ms": 0.087, "phys_worst_sll_db": -32.130},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    },
+    {
+      "run_id": "Run09b_Baselines",
+      "script": "benchmarks/run_stage9_final_paper.py",
+      "scope": "Unified Patch-P0 16-elem/32-bit baseline duel (EM-CGR vs NSGA-II+200MC vs Robust SOCP+Rounding)",
+      "seed": "42 (NSGA-II MC)",
+      "outputs": ["outputs_final_paper/FINAL_PAPER_REPORT.md", "outputs_final_paper/paper_plot_data/fig3_adversarial_baselines.csv"],
+      "key_metrics": {"emcgr_cert_db": -14.678, "emcgr_phys_db": -14.824, "nsga2_phys_db": -12.983, "socp_phys_db": -11.615},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    },
+    {
+      "run_id": "PatchP0_Tightness_8elem",
+      "script": "benchmarks/run_patch_p0_benchmarks.py",
+      "scope": "8-element / 16-bit Joint SLL vs independent bound tightness against global non-convex differential_evolution",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/FINAL_PAPER_REPORT.md", "outputs_final_paper/paper_plot_data/fig4_tightness_and_scaling.csv"],
+      "key_metrics": {"joint_sll_db": -14.131, "indep_sll_db": -13.266, "de_true_sll_db": -14.282, "joint_gap_db": 0.151},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    },
+    {
+      "run_id": "Stage8_2D_Decomp",
+      "script": "benchmarks/run_stage8_2d_benchmarks.py",
+      "scope": "2D lossy ellipsoid + EM-U7 subarray dual decomposition on 64-elem and 1,024-elem planar RIS",
+      "seed": "deterministic",
+      "outputs": ["outputs_final_paper/FINAL_PAPER_REPORT.md"],
+      "key_metrics": {"sll_64_cert_db": -14.242, "sll_64_mom_db": -18.403, "time_64_sec": 0.032},
+      "execution_status": "FROZEN_FROM_SOURCE_WORKSPACE"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "g13-claim-evidence-index/1",
+  "project_id": "63",
+  "source_commit": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "statement": "Under identical 32-bit budgets on a 16-element deformed reflectarray, EM-CGR heterogeneous bit ladders are certified SEPARATED (-14.678 dB certified, -14.824 dB physical worst, 0% violation), whereas homogeneous 16x2-bit arrays and standard baselines fail with nonlinear COLLISION witnesses (NSGA-II+200MC: -12.983 dB; Robust SOCP+Round: -11.615 dB).",
+      "scope_and_assumptions": "1D 16-element analytical array factor, F/D=0.75, q=6 horn taper, -14.0 dB target SLL, modal ripple deformation box, Patch-P0 unified engine; simulation only (non-HFSS/non-hardware).",
+      "theory_basis": ["L-Kgon", "L-S2A", "L-S2B", "EM-CGR"],
+      "empirical_basis": ["Run09b_Baselines"],
+      "primary_paths": [
+        "src/em_codesign.py",
+        "benchmarks/run_stage9_final_paper.py",
+        "outputs_final_paper/paper_plot_data/fig3_adversarial_baselines.csv",
+        "outputs_final_paper/FINAL_PAPER_REPORT.md"
+      ],
+      "figure_panels": ["Fig. 3 (fig3_adversarial_baselines.csv)"],
+      "counterexamples_and_limits": "1D analytical model without full-wave mutual coupling or hardware testing.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_IN_SIMULATION"
+    },
+    {
+      "claim_id": "C2",
+      "statement": "Correlation-preserving Joint Mainlobe-Sidelobe certification with inflection-split lossy annular hulls (+64.6% hull gain) reduces 8-element tightness gap from 1.016 dB (independent bounds) to 0.151 dB (-14.131 dB certified vs -14.282 dB global non-convex differential_evolution).",
+      "scope_and_assumptions": "8-element / 16-bit lossy array with shared (d, rho) uncertainty; global optimum approximated via scipy differential_evolution.",
+      "theory_basis": ["T1", "L-Kgon"],
+      "empirical_basis": ["PatchP0_Tightness_8elem"],
+      "primary_paths": [
+        "src/lossy_ellipsoid_hull.py",
+        "src/joint_sll_certifier.py",
+        "benchmarks/run_patch_p0_benchmarks.py",
+        "outputs_final_paper/paper_plot_data/fig4_tightness_and_scaling.csv"
+      ],
+      "figure_panels": ["Fig. 4 Left (fig4_tightness_and_scaling.csv)"],
+      "counterexamples_and_limits": "Exact global non-convex reference is only tractable at small N (N=8); analytical worst-case tightness bound for arbitrary N is not proven.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_IN_SIMULATION"
+    },
+    {
+      "claim_id": "C3",
+      "statement": "Subarray weak Lagrangian dual decomposition (EM-U7) with adaptive angular refinement (du=0.002) certifies 32x32=1,024-element lossy (rho in [0.85,0.98]), 4-mode thermoelastic-ellipsoid (gamma_therm=1.2) 2D RIS in 0.852 s (4x256 subarrays) at -20.748 dB (0.410 dB gap vs -21.158 dB adversarial physical worst-case; 61x speedup vs monolithic).",
+      "scope_and_assumptions": "Analytical 2D planar array factor with passive mutual-coupling operator bound ||M||_2 <= 1; adversarial coherent loss baseline (NOT random i.i.d. loss).",
+      "theory_basis": ["T1", "T2", "L-S2B", "L-Kgon"],
+      "empirical_basis": ["RunP1_1024_Gap_Tightening", "Stage8_2D_Decomp"],
+      "primary_paths": [
+        "src/subarray_dual_decomp.py",
+        "src/joint_sll_certifier.py",
+        "benchmarks/run_tsp_polish.py",
+        "outputs_final_paper/paper_plot_data/fig4_tightness_and_scaling.csv",
+        "outputs_final_paper/TSP_POLISH_REPORT.md"
+      ],
+      "figure_panels": ["Fig. 4 Right (fig4_tightness_and_scaling.csv)"],
+      "counterexamples_and_limits": "Earlier comparison against random i.i.d. loss (-29.159 dB) showed a misleading 9.138 dB gap due to an 8.00 dB random-sampling blind spot; no HFSS/CST full-wave verification.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_IN_SIMULATION"
+    },
+    {
+      "claim_id": "C4",
+      "statement": "EM-CGR closes a bidirectional global optimality gap on the 16-element / 32-bit co-design benchmark: Master MILP lower bound L_design=0.10812, certified feasible upper bound U_design=0.11886, OptGap=9.03%, tri-state verdict SAFE in 2 CEGIS iterations (12.112 s).",
+      "scope_and_assumptions": "Instance-specific global optimality gap via Master MILP relaxation + deterministic certifier oracle.",
+      "theory_basis": ["EM-CGR"],
+      "empirical_basis": ["RunP2_EMCGR_OptGap"],
+      "primary_paths": [
+        "src/em_codesign.py",
+        "benchmarks/run_tsp_polish.py",
+        "outputs_final_paper/TSP_POLISH_REPORT.md"
+      ],
+      "figure_panels": ["Table only (no dedicated CSV plot)"],
+      "counterexamples_and_limits": "Per-instance empirical optimality gap; finite-step convergence to 0% gap is not proven in general.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_PER_INSTANCE"
+    },
+    {
+      "claim_id": "C5",
+      "statement": "With K=8 perimeter probes (cond(H_probe)=1.028) on a 1,024-element 2D RIS under normal noise (sigma=0.02 rad), EM-U8 shrinks posterior deformation half-width by 84.4% (0.150 -> 0.02333 rad) in 0.087 ms and inherits offline Patch-P0 certification (physical worst SLL -32.130 dB).",
+      "scope_and_assumptions": "Deterministic L-infinity probe noise bound ||e||_inf <= sigma_probe on 3-mode 2D thermal deformation.",
+      "theory_basis": ["T3A"],
+      "empirical_basis": ["Run09a_Online_Probe_Compensation"],
+      "primary_paths": [
+        "src/online_probe_compensator.py",
+        "benchmarks/run_stage9_final_paper.py",
+        "outputs_final_paper/paper_plot_data/fig5_online_probe_trajectory.csv",
+        "outputs_final_paper/FINAL_PAPER_REPORT.md"
+      ],
+      "figure_panels": ["Fig. 5 steps 1-150 (fig5_online_probe_trajectory.csv)"],
+      "counterexamples_and_limits": "Assumes known bounded probe noise sigma_probe and linear modal observation model; unmodeled higher-order structural modes outside M=3 are not covered.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_IN_SIMULATION"
+    },
+    {
+      "claim_id": "C6",
+      "statement": "Under probe occlusion (sigma=0.25 rad, steps 151-200), SAFE_ABSTENTION triggers 50/50 times in 0.013 ms and engages certified transmit power backoff alpha_pwr=0.6640 (-1.78 dB), strictly maintaining the -20.0 dB absolute sidelobe mask (-39.06 dB worst-case).",
+      "scope_and_assumptions": "Requires pre-certified uncompensated worst-case bound over prior deformation box; sacrifices -1.78 dB mainlobe EIRP to preserve absolute sidelobe radiation mask.",
+      "theory_basis": ["T3B"],
+      "empirical_basis": ["RunP3_Certified_Degraded_Mode"],
+      "primary_paths": [
+        "src/online_probe_compensator.py",
+        "benchmarks/run_tsp_polish.py",
+        "outputs_final_paper/paper_plot_data/fig5_online_probe_trajectory.csv",
+        "outputs_final_paper/TSP_POLISH_REPORT.md"
+      ],
+      "figure_panels": ["Fig. 5 steps 151-200 (fig5_online_probe_trajectory.csv)"],
+      "counterexamples_and_limits": "Does NOT preserve nominal unbacked-off relative SLL; intentionally trades transmit power for regulatory absolute mask compliance.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_IN_SIMULATION"
+    },
+    {
+      "claim_id": "C7",
+      "statement": "The pure-stdlib exact rational verifier (src/verify_em.py, zero float tolerances) passes 100% of bundled Stage 9 certificates (ALL PASS, 609 items, 129 zero-sum dual sets, max online-posterior discrepancy 7.63e-17) and strictly rejects 6/6 (100%) adversarial certificate tampering attacks.",
+      "scope_and_assumptions": "Python standard library fractions.Fraction + outward-rounded alternating Taylor series; verifies soundness of exported certificates.",
+      "theory_basis": ["L-Kgon", "L-S2A", "L-S2B", "T1", "T2", "T3A"],
+      "empirical_basis": ["RunP4_Tamper_Resistance_Audit", "RationalAudit_Stage9Lite", "UnitTests_All"],
+      "primary_paths": [
+        "src/verify_em.py",
+        "tests/test_tamper_resistance.py",
+        "tests/test_em_theory_benchmarks.py",
+        "outputs_final_paper/certificates_stage9_lite.json",
+        "outputs_final_paper/verify_final_audit.log",
+        "outputs_final_paper/tamper_audit.log"
+      ],
+      "figure_panels": ["Table only (audit logs & unit tests)"],
+      "counterexamples_and_limits": "AI audit and unit tests verify the Python verifier implementation, not a mechanized formal proof (Coq/Lean) of verify_em.py itself.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "VERIFIED_LOCALLY"
+    },
+    {
+      "claim_id": "C8",
+      "statement": "Under increasing high-frequency modal deformation amplitude, optimal mixed-precision bit allocation exhibits a structural 1-bit share phase transition around delta_crit=0.2568 rad, and Tier-0 DP heterogeneous ladders Pareto-dominate homogeneous allocations on mainlobe gain retention vs. aperture CRLB proxy.",
+      "scope_and_assumptions": "1D analytical sweep; DOA No-Go theorem is explicitly excluded from the main theorem set (only aperture CRLB proxy is plotted).",
+      "theory_basis": ["Tier0-DP"],
+      "empirical_basis": ["Stage9_Plot_CSVs"],
+      "primary_paths": [
+        "src/tier0_pruning.py",
+        "outputs_final_paper/paper_plot_data/fig1_doa_gain_pareto.csv",
+        "outputs_final_paper/paper_plot_data/fig2_phase_transition_sweep.csv",
+        "docs/FIGURES_DATA_GUIDE.md"
+      ],
+      "figure_panels": [
+        "Fig. 1 (fig1_doa_gain_pareto.csv)",
+        "Fig. 2 (fig2_phase_transition_sweep.csv)"
+      ],
+      "counterexamples_and_limits": "DOA No-Go theorem excluded; Fig. 1 uses an aperture CRLB proxy rather than a full DOA estimator benchmark.",
+      "source_version": "f67b1a090c08ba6de34fc3bf8b47f58757d87f4f",
+      "audit_status": "SUPPORTED_IN_SIMULATION"
+    }
+  ]
+}
