@@ -20,7 +20,7 @@ import numpy as np
 from scipy.optimize import differential_evolution
 
 ROOT = Path(__file__).resolve().parent.parent
-for _p in (ROOT / chr(115)+chr(114)+chr(99), ROOT):
+for _p in (ROOT / "src", ROOT):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 if str(ROOT) not in sys.path:

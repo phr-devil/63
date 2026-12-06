@@ -1,6 +1,6 @@
 {
   "project": "EM-A Exact Certification & Heterogeneous Co-Design for Reconfigurable Reflectarrays",
-  "timestamp": "2026-12-03T01:10:30+09:00",
+  "timestamp": "2026-12-06T15:34:00+09:00",
   "frozen_stages": {
     "Stage_1": {
       "path": "outputs/certificates.json",
@@ -85,13 +85,32 @@
       "sha256": "bc28b14f8d1f6c55a072b10223177dccad85eb0bf5b4cc407efd8d6d52917611"
     },
     "fig4_tightness_and_scaling.csv": {
-      "size_bytes": 412,
-      "sha256": "545b7367b5f25edc00237afed742bb453782c37fedea74eb205c6b8eb650150a"
+      "size_bytes": 428,
+      "sha256": "049288014895144b1bc43f5c69fe6d0696b203e329df7c75181ce530b8d9f67c"
     },
     "fig5_online_probe_trajectory.csv": {
-      "size_bytes": 19297,
-      "sha256": "5871bfc35792a7db61b0554c457b5b03910c2c4455f51d72d93ef5a6a5d173eb"
+      "size_bytes": 20834,
+      "sha256": "3b8fd137c8e75cce17b0ab81ca52e319895fbf211005a7a9db1a75e18ccc457e"
     }
   },
-  "all_frozen_intact": true
+  "all_frozen_intact": true,
+  "release_tag": "v1.0-tsp-freeze",
+  "tsp_polish_artifacts": {
+    "outputs_final_paper/TSP_POLISH_REPORT.md": {
+      "size_bytes": 6077,
+      "sha256": "639c661c27765c9c10d79d89570dd9606d600a59439bfb9b8962c0766af90703"
+    },
+    "outputs_final_paper/tamper_audit.log": {
+      "size_bytes": 1140,
+      "sha256": "99885d7e1e871a86859b45c2ea0fbb74027c5a8115f55e4aecbbed5221735876"
+    },
+    "outputs_final_paper/verify_final_audit.log": {
+      "size_bytes": 1732,
+      "sha256": "f0e548d9868f5447f34b07710a667037487f22c6b9dc70a49acfe4fd12a61712"
+    },
+    "outputs_final_paper/certificates_stage9_lite.json": {
+      "size_bytes": 859598,
+      "sha256": "d87ebab5c864e28df5eaf7e01c9006f68ed0cc272fb7da7dfff1d8503e14403e"
+    }
+  }
 }
