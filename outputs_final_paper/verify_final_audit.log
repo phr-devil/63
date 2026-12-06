@@ -1,0 +1,36 @@
+========================================================================
+EM-A INDEPENDENT EXACT RATIONAL VERIFIER (verify_em.py) AUDIT LOG
+Pure Python Standard Library (fractions.Fraction, zero float tolerance)
+========================================================================
+Certificates file : certificates_stage9_lite.json
+Certificates SHA256: d87ebab5c864e28df5eaf7e01c9006f68ed0cc272fb7da7dfff1d8503e14403e
+
+[1] Tightness_8elem_Joint | claimed=JOINT_SLL_SEPARATED | audit=PASS | time=0.474s
+    passed: True
+    verified_angles: 6
+    verified_directions: 192
+    verified_zero_sum_conditions: 20
+    exact_j_joint_upper: -0.0005808486359064445
+    max_phasor_pad_err: 5.8283302271746e-11
+
+[2] Run09a_Online_Probe_Posterior_EM_U8 | claimed=ONLINE_PROBE_POSTERIOR | audit=PASS | time=0.000s
+    passed: True
+    left_inv_max_err: 4.2903314410002317e-16
+    normal_post_exact_rad: [0.02332664158852315, 0.02010205389884733, 0.02215496024452881]
+    occluded_post_exact_rad: [0.29158301985653856, 0.2512756737355906, 0.2769370030566094]
+    delta_d_crit_rad: [0.04, 0.035, 0.035]
+    normal_within_crit: True
+    occluded_triggers_safe_abstention: True
+    recheck_abs_err: 7.632783294297951e-17
+
+[3] Run09b_16elem_EMCGR_Joint | claimed=JOINT_SLL_SEPARATED | audit=PASS | time=3.326s
+    passed: True
+    verified_angles: 19
+    verified_directions: 608
+    verified_zero_sum_conditions: 129
+    exact_j_joint_upper: -0.00023322319099062508
+    max_phasor_pad_err: 4.1439750480554137e-11
+
+------------------------------------------------------------------------
+OVERALL AUDIT STATUS: ALL PASS (total_time=3.807s)
+------------------------------------------------------------------------

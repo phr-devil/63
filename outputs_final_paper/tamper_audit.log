@@ -1,0 +1,19 @@
+========================================================================
+EM-A NEGATIVE TAMPER-RESISTANCE AUDIT LOG (release_repo_63)
+========================================================================
+Untampered baseline: PASS (exact_j_joint_upper=-0.000581)
+
+[Tamper Test 1] REJECT | Break zero-sum nu_g
+    verifier_response: Joint SLL zero-sum VIOLATED on mode 0
+[Tamper Test 2] REJECT | Invert outward rounding
+    verifier_response: Joint SLL interval check FAILED at k=20: J=0.0010933678509936825 > 0
+[Tamper Test 3] REJECT | Omit 1 angular grid cell
+    verifier_response: Missing required angular grid cell (0.85, 0.0) in certificate
+[Tamper Test 4] REJECT | Shrink gamma_therm
+    verifier_response: Tampered uncertainty ellipsoid: gamma_therm=0.5 < required 1.2
+[Tamper Test 5] REJECT | Remove cos(pi/K)
+    verifier_response: Inscribed-circle contraction VIOLATED: rho_eff=0.196548620491382 > rho_sl*cos_lo=0.19560218516151334
+[Tamper Test 6] REJECT | Tamper rho_lo out of bounds
+    verifier_response: Invalid lossy amplitude bounds: rho_lo=0.99, rho_hi=0.98
+
+SUMMARY: 6/6 TAMPERED CERTIFICATES REJECTED

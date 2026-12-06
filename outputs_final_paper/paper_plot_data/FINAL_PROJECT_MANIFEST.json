@@ -1,0 +1,97 @@
+{
+  "project": "EM-A Exact Certification & Heterogeneous Co-Design for Reconfigurable Reflectarrays",
+  "timestamp": "2026-12-03T01:10:30+09:00",
+  "frozen_stages": {
+    "Stage_1": {
+      "path": "outputs/certificates.json",
+      "size_bytes": 15349849,
+      "sha256": "a8ea098056c6f96f3cfc750be2eef41e88a628e808440bc68ee767425e085920",
+      "intact": true
+    },
+    "Stage_2": {
+      "path": "outputs_stage2/certificates_stage2.json",
+      "size_bytes": 621422,
+      "sha256": "c3d0381fea9ce1f5575aff29c960c73fe798a4acba49af31d4df3708310ba04c",
+      "intact": true
+    },
+    "Stage_2_5": {
+      "path": "outputs_stage2_5/certificates_stage2_5.json",
+      "size_bytes": 291369,
+      "sha256": "6090efffbd3fb9562b6c9bdabed264974053062e47696c0d9cdfe6929fef2e9d",
+      "intact": true
+    },
+    "Stage_3": {
+      "path": "outputs_stage3/certificates_stage3.json",
+      "size_bytes": 12026871,
+      "sha256": "e0b7406c60464c562e446e253c11b881b2b1cae62ef7734e1b37d79c3ab153a4",
+      "intact": true
+    },
+    "Stage_4": {
+      "path": "outputs_stage4/certificates_stage4.json",
+      "size_bytes": 7005317,
+      "sha256": "12c92abe5e8f2d005d3ac294c43354ea4e7154d5b804a8dd605e139761a5e320",
+      "intact": true
+    },
+    "Stage_8": {
+      "path": "outputs_stage8/certificates_stage8.json",
+      "size_bytes": 57989848,
+      "sha256": "31b21bd790cf3bc411cb13f90742d008bc1affc1e93d0b71cef7363cda832bed",
+      "intact": true
+    },
+    "Patch_P0": {
+      "path": "outputs_patch_p0/certificates_patch_p0.json",
+      "size_bytes": 17910982,
+      "sha256": "9efaf0c7bd9ae98e768ffc84893670e5b1e7ff69e591ac442052c36bff269721",
+      "intact": true
+    }
+  },
+  "stage9_final_paper": {
+    "online_probe_compensator.py": {
+      "size_bytes": 11469,
+      "sha256": "d99ccf0c63752161559c594b5f2e7f675db55a4a7aadaa06df765310a36c7354"
+    },
+    "run_stage9_final_paper.py": {
+      "size_bytes": 24591,
+      "sha256": "a3341775c2a53a6bf7d31244afc4b64c3abf37d0a72297ab27349b1765ab4ead"
+    },
+    "verify_em.py": {
+      "size_bytes": 91653,
+      "sha256": "527ed7e0a7359f55f7c87b235694e931995d7ebbbaebd9192b3dc42e54c3b5df"
+    },
+    "outputs_final_paper/certificates_stage9.json": {
+      "size_bytes": 2311393,
+      "sha256": "db998e35fb5b1eeb85f48e2e382600b886de38228e948a5a9206f1e4883280fc"
+    },
+    "outputs_final_paper/verify_stage9.log": {
+      "size_bytes": 1437,
+      "sha256": "cbac0c6c43139bcde99bbe20ac593e83eccb2730cb2aabfdd1c4b8a34f499074"
+    },
+    "outputs_final_paper/stage9_summary.json": {
+      "size_bytes": 1240,
+      "sha256": "cb908176dcda8af1f692abca03b207748aa2044013d8f3307e3d3277d6a29857"
+    }
+  },
+  "paper_plot_data": {
+    "fig1_doa_gain_pareto.csv": {
+      "size_bytes": 397,
+      "sha256": "6517117d4264b08b4edae45edbc3076506bfa665b16b9cd1c0142f725157f76a"
+    },
+    "fig2_phase_transition_sweep.csv": {
+      "size_bytes": 1687,
+      "sha256": "2dfa9947d4c194d600c631ab77bd3b2272f4fb8a5e3006c05123d731dcce6e1f"
+    },
+    "fig3_adversarial_baselines.csv": {
+      "size_bytes": 6891,
+      "sha256": "bc28b14f8d1f6c55a072b10223177dccad85eb0bf5b4cc407efd8d6d52917611"
+    },
+    "fig4_tightness_and_scaling.csv": {
+      "size_bytes": 412,
+      "sha256": "545b7367b5f25edc00237afed742bb453782c37fedea74eb205c6b8eb650150a"
+    },
+    "fig5_online_probe_trajectory.csv": {
+      "size_bytes": 19297,
+      "sha256": "5871bfc35792a7db61b0554c457b5b03910c2c4455f51d72d93ef5a6a5d173eb"
+    }
+  },
+  "all_frozen_intact": true
+}

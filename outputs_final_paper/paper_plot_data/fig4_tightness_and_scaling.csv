@@ -1,0 +1,7 @@
+n_elements,method,sll_bound_db,true_sll_db,gap_db,cert_time_sec,speedup_vs_monolithic
+8,Independent_Bound,-13.266,-14.282,1.016,0.208,1.0
+8,Joint_SLL_PatchP0,-14.131,-14.282,0.151,0.025,8.3
+16,Joint_SLL_PatchP0,-14.678,-14.824,0.146,0.178,11.5
+64,Joint_SLL_2D_64,-14.242,-18.403,4.161,0.032,24.5
+1024,Joint_SLL_16x64_Adaptive,-20.689,-21.158,0.469,0.873,61.1
+1024,Joint_SLL_4x256_LargeSub,-20.748,-21.158,0.41,0.852,60.9
